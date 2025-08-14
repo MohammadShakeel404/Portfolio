@@ -10,6 +10,30 @@ export default function HeroSection() {
       data-testid="hero-section"
     >
       <div className="text-center z-10 relative">
+        {/* Avatar Hologram */}
+        <div className="mb-8">
+          <div className="inline-block relative avatar-hologram">
+            <div className="w-32 h-32 md:w-48 md:h-48 rounded-full bg-gradient-to-r from-holo-blue to-electric-green p-1 animate-pulse-slow relative">
+              <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden">
+                <span className="text-4xl md:text-6xl font-space">MS</span>
+                {/* Biometric scan lines */}
+                <div className="absolute inset-0 rounded-full">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-electric-green opacity-60 animate-pulse"></div>
+                  <div className="absolute top-1/4 left-0 w-full h-0.5 bg-holo-blue opacity-40 animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                  <div className="absolute top-1/2 left-0 w-full h-0.5 bg-neon-pink opacity-60 animate-pulse" style={{animationDelay: '1s'}}></div>
+                  <div className="absolute top-3/4 left-0 w-full h-0.5 bg-electric-green opacity-40 animate-pulse" style={{animationDelay: '1.5s'}}></div>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -inset-4 bg-gradient-to-r from-holo-blue to-electric-green rounded-full animate-ping opacity-20"></div>
+            {/* Rotating biometric ring */}
+            <div className="absolute -inset-8 border-2 border-electric-green opacity-30 rounded-full animate-spin-slow">
+              <div className="absolute top-0 left-1/2 w-2 h-2 bg-electric-green rounded-full transform -translate-x-1/2"></div>
+              <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-holo-blue rounded-full transform -translate-x-1/2"></div>
+            </div>
+          </div>
+        </div>
+        
         <div className="font-space text-sm md:text-base text-holo-blue mb-4 opacity-70">
           SYSTEM_LOADING...
         </div>

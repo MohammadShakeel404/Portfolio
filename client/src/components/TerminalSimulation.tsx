@@ -40,7 +40,7 @@ export default function TerminalSimulation() {
   }, []);
 
   return (
-    <section className="py-20 relative" data-testid="terminal-section">
+    <section id="terminal" className="py-20 relative" data-testid="terminal-section">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           <div className="glass-morphism rounded-xl overflow-hidden">

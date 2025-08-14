@@ -2,32 +2,46 @@ const projects = [
   {
     id: "taphubs",
     title: "TAPHUBS_PLATFORM",
-    description: "End-to-end application development with cross-functional team coordination. Achieved 98% client satisfaction.",
-    metric: "↑ 25% EFFICIENCY", 
-    metricValue: "98%",
-    technologies: ["React", "Node.js", "Agile"],
+    description: "End-to-end application development with cross-functional team coordination using Agile methodologies.",
+    achievements: ["25% productivity increase", "20% cost savings", "98% client satisfaction"],
+    technologies: ["React", "Node.js", "Agile", "Jira"],
     color: "holo-blue",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
+    icon: "fas fa-project-diagram",
+    liveDemo: "#",
+    github: "#"
   },
   {
     id: "ai-chatbot", 
     title: "AI_CHATBOT_SUITE",
-    description: "Implemented AI-powered customer support systems with natural language processing capabilities.",
-    metric: "AI POWERED",
-    metricValue: "40%",
-    technologies: ["GPT-4", "NLP", "API"],
+    description: "AI-powered customer support systems with natural language processing and sentiment analysis.",
+    achievements: ["GPT-4 integration", "40% response improvement", "Multi-language support"],
+    technologies: ["GPT-4", "NLP", "Python", "API"],
     color: "electric-green",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
+    icon: "fas fa-robot",
+    liveDemo: "#",
+    github: "#"
   },
   {
     id: "erp-systems",
-    title: "ERP_SYSTEMS", 
-    description: "Cloud-based employee management system reducing manual HR processes through automation.",
-    metric: "↓ 40% MANUAL",
-    metricValue: "500+",
-    technologies: ["Cloud", "AWS", "Automation"],
+    title: "ERP_AUTOMATION", 
+    description: "Cloud-based employee management system with automated workflows and real-time analytics.",
+    achievements: ["40% manual reduction", "Real-time dashboards", "Compliance automation"],
+    technologies: ["Cloud", "AWS", "MongoDB", "React"],
     color: "neon-pink",
-    image: "https://pixabay.com/get/g1a329517bca77766346d9299a3f840ca15712392ba7930c773631612e517dec51b4b68f42b923e6f399fdb8186a9a48db08a36d2704a7df06d16ca997637e194_1280.jpg"
+    icon: "fas fa-cogs",
+    liveDemo: "#",
+    github: "#"
+  },
+  {
+    id: "seo-marketing",
+    title: "SEO_OPTIMIZATION",
+    description: "Digital marketing campaigns with SEO optimization and content strategy implementation.",
+    achievements: ["40% traffic increase", "500+ content pieces", "Multi-platform campaigns"],
+    technologies: ["SEO", "Analytics", "Content Marketing"],
+    color: "yellow-400",
+    icon: "fas fa-chart-line",
+    liveDemo: "#",
+    github: "#"
   }
 ];
 
@@ -43,40 +57,59 @@ export default function ProjectShowcase() {
           {projects.map((project, index) => (
             <div 
               key={project.id}
-              className={`glass-morphism p-6 rounded-xl hover:bg-${project.color} hover:bg-opacity-10 transition-all duration-300 group cursor-pointer`}
+              className={`glass-morphism p-6 rounded-xl hover:bg-${project.color} hover:bg-opacity-10 transition-all duration-300 group cursor-pointer transform hover:scale-105`}
               data-testid={`project-card-${project.id}`}
             >
-              <div className="mb-4">
-                <img 
-                  src={project.image} 
-                  alt={`${project.title} project visualization`}
-                  className="w-full h-48 object-cover rounded-lg"
-                  loading="lazy"
-                />
-              </div>
-              <h3 className={`font-space text-xl font-bold text-${project.color} mb-2`}>
-                {project.title}
-              </h3>
-              <p className="text-gray-400 text-sm mb-4">
-                {project.description}
-              </p>
-              <div className="flex justify-between items-center mb-4">
-                <span className={`bg-${project.color} bg-opacity-20 text-${project.color} px-3 py-1 rounded-full text-xs`}>
-                  {project.metric}
-                </span>
-                <div className={`text-2xl font-bold text-${project.color}`}>
-                  {project.metricValue}
+              <div className="flex items-center mb-4">
+                <div className={`w-12 h-12 bg-${project.color} bg-opacity-20 rounded-lg flex items-center justify-center mr-4`}>
+                  <i className={`${project.icon} text-2xl text-${project.color}`}></i>
+                </div>
+                <div>
+                  <h3 className={`font-space text-lg font-bold text-${project.color}`}>
+                    {project.title}
+                  </h3>
+                  <div className="text-gray-400 text-xs">PROJECT</div>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2">
+              
+              <p className="text-gray-300 text-sm mb-4">
+                {project.description}
+              </p>
+              
+              <div className="space-y-2 mb-4">
+                {project.achievements.map((achievement, idx) => (
+                  <div key={idx} className={`text-xs text-${project.color} opacity-80`}>
+                    • {achievement}
+                  </div>
+                ))}
+              </div>
+              
+              <div className="flex flex-wrap gap-2 mb-4">
                 {project.technologies.map((tech, techIndex) => (
                   <span 
                     key={techIndex}
-                    className="text-xs bg-gray-800 px-2 py-1 rounded"
+                    className={`text-xs bg-${project.color} bg-opacity-20 text-${project.color} px-2 py-1 rounded`}
                   >
                     {tech}
                   </span>
                 ))}
+              </div>
+              
+              <div className="flex justify-between items-center pt-4 border-t border-gray-800">
+                <button 
+                  className={`text-xs text-${project.color} hover:text-white transition-colors flex items-center`}
+                  onClick={() => window.open(project.liveDemo, '_blank')}
+                >
+                  <i className="fas fa-external-link-alt mr-1"></i>
+                  DEMO
+                </button>
+                <button 
+                  className={`text-xs text-gray-400 hover:text-${project.color} transition-colors flex items-center`}
+                  onClick={() => window.open(project.github, '_blank')}
+                >
+                  <i className="fab fa-github mr-1"></i>
+                  CODE
+                </button>
               </div>
             </div>
           ))}

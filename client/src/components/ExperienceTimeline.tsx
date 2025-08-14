@@ -4,9 +4,9 @@ const experienceItems = [
     title: "PROJECT_MANAGER",
     company: "Taphubs",
     period: "Feb 2024 - Jan 2025",
-    description: "Led end-to-end development of Taphubs application. Achieved 25% productivity increase through Agile implementation and 20% cost savings while maintaining 98% client satisfaction.",
-    metric: "+25% EFFICIENCY",
-    metricValue: "98%",
+    description: "End-to-end application development management with cross-functional team coordination using Agile methodologies.",
+    achievements: ["25% productivity increase", "20% cost savings", "98% client satisfaction"],
+    icon: "fas fa-project-diagram",
     color: "holo-blue",
     side: "left"
   },
@@ -15,9 +15,9 @@ const experienceItems = [
     title: "TEAM_LEAD", 
     company: "Knowhere Corp",
     period: "Aug 2022 - Feb 2024",
-    description: "Led cross-functional development teams. Drove 30% increase in user engagement and reduced deployment time by 40% through CI/CD pipeline implementation.",
-    metric: "+30% ENGAGEMENT",
-    metricValue: "40%",
+    description: "Cross-functional team leadership with focus on scalable web applications and CI/CD implementation.",
+    achievements: ["30% user engagement increase", "40% deployment time reduction", "Team mentoring"],
+    icon: "fas fa-users",
     color: "electric-green",
     side: "right"
   },
@@ -26,11 +26,22 @@ const experienceItems = [
     title: "FULL_STACK_DEV",
     company: "Knowhere Corp", 
     period: "Jul 2021 - Aug 2022",
-    description: "Mastered React, Vue.js, Node.js, and Python. Integrated AI-powered chatbots and achieved 25% operational efficiency increase through API integrations.",
-    metric: "AI INTEGRATION",
-    metricValue: "25%",
+    description: "Full-stack development using React, Vue.js, Node.js, Python with AI chatbot integration.",
+    achievements: ["AI chatbot implementation", "25% efficiency increase", "API integrations"],
+    icon: "fas fa-code",
     color: "neon-pink", 
     side: "left"
+  },
+  {
+    id: "sensible",
+    title: "WEB_DEVELOPER",
+    company: "Sensible Computers",
+    period: "Jun 2019 - Jun 2021",
+    description: "Dynamic website development and digital marketing content creation with SEO optimization.",
+    achievements: ["10+ dynamic websites", "40% traffic increase", "500+ content pieces"],
+    icon: "fas fa-globe",
+    color: "yellow-400",
+    side: "right"
   }
 ];
 
@@ -55,40 +66,56 @@ export default function ExperienceTimeline() {
                 <div className={`w-5/12 ${item.side === 'left' ? 'text-right pr-8' : ''} ${item.side === 'right' ? 'order-3' : ''}`}>
                   {item.side === 'left' && (
                     <div className={`glass-morphism p-6 rounded-xl hover:bg-${item.color} hover:bg-opacity-10 transition-all duration-300`}>
-                      <h3 className={`font-space text-xl font-bold text-${item.color}`}>
-                        {item.title}
-                      </h3>
-                      <div className="text-gray-400 mb-2">
-                        {item.company} | {item.period}
+                      <div className="flex items-center justify-end mb-3">
+                        <i className={`${item.icon} text-2xl text-${item.color} mr-3`}></i>
+                        <div>
+                          <h3 className={`font-space text-lg font-bold text-${item.color}`}>
+                            {item.title}
+                          </h3>
+                          <div className="text-gray-400 text-sm">
+                            {item.company} | {item.period}
+                          </div>
+                        </div>
                       </div>
-                      <p className="text-sm">{item.description}</p>
-                      <div className="mt-4 flex justify-end">
-                        <span className={`bg-${item.color} bg-opacity-20 text-${item.color} px-3 py-1 rounded-full text-xs`}>
-                          {item.metric}
-                        </span>
+                      <p className="text-sm mb-3">{item.description}</p>
+                      <div className="space-y-1">
+                        {item.achievements.map((achievement, idx) => (
+                          <div key={idx} className={`text-xs text-${item.color} opacity-80`}>
+                            • {achievement}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}
                 </div>
                 
                 <div className="w-2/12 flex justify-center order-2">
-                  <div className={`w-6 h-6 bg-${item.color} rounded-full border-4 border-black animate-glow`}></div>
+                  <div className={`w-8 h-8 bg-${item.color} rounded-full border-4 border-black animate-glow flex items-center justify-center`}>
+                    <i className={`${item.icon} text-xs text-black`}></i>
+                  </div>
                 </div>
                 
                 <div className={`w-5/12 ${item.side === 'right' ? 'pl-8' : ''} ${item.side === 'left' ? 'order-3' : ''}`}>
                   {item.side === 'right' && (
                     <div className={`glass-morphism p-6 rounded-xl hover:bg-${item.color} hover:bg-opacity-10 transition-all duration-300`}>
-                      <h3 className={`font-space text-xl font-bold text-${item.color}`}>
-                        {item.title}
-                      </h3>
-                      <div className="text-gray-400 mb-2">
-                        {item.company} | {item.period}
+                      <div className="flex items-center mb-3">
+                        <i className={`${item.icon} text-2xl text-${item.color} mr-3`}></i>
+                        <div>
+                          <h3 className={`font-space text-lg font-bold text-${item.color}`}>
+                            {item.title}
+                          </h3>
+                          <div className="text-gray-400 text-sm">
+                            {item.company} | {item.period}
+                          </div>
+                        </div>
                       </div>
-                      <p className="text-sm">{item.description}</p>
-                      <div className="mt-4">
-                        <span className={`bg-${item.color} bg-opacity-20 text-${item.color} px-3 py-1 rounded-full text-xs`}>
-                          {item.metric}
-                        </span>
+                      <p className="text-sm mb-3">{item.description}</p>
+                      <div className="space-y-1">
+                        {item.achievements.map((achievement, idx) => (
+                          <div key={idx} className={`text-xs text-${item.color} opacity-80`}>
+                            • {achievement}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}

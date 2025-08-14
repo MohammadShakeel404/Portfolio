@@ -9,6 +9,8 @@ import FloatingSocialButtons from "@/components/FloatingSocialButtons";
 import ParticleBackground from "@/components/ParticleBackground";
 import Navigation from "@/components/Navigation";
 import AIChatbot from "@/components/AIChatbot";
+import KeyboardShortcuts from "@/components/KeyboardShortcuts";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   useEffect(() => {
@@ -54,6 +56,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-black text-white font-inter overflow-x-hidden">
+      <ScrollProgress />
       <ParticleBackground />
       <Navigation />
       <FloatingSocialButtons />
@@ -68,6 +71,7 @@ export default function Home() {
       </main>
       
       <AIChatbot />
+      <KeyboardShortcuts />
       
       <footer className="py-12 border-t border-gray-800">
         <div className="container mx-auto px-6">
