@@ -1,0 +1,113 @@
+Create a groundbreaking, high-performance, immersive digital resume/portfolio that combines sleek minimalism with cutting-edge interactivity to showcase expertise in Project Management, AI, and Innovation. The design must feel futuristic, ultra-responsive, and deeply engaging, setting a new benchmark for tech-forward personal branding.
+
+Core Requirements
+1. Futuristic but Minimalist Aesthetic
+Color Scheme: Monochrome (black/white/gray) with a single dynamic accent color (e.g., holographic blue, bio-electric green).
+
+UI Elements:
+
+Quantum-dot animations (subtle, high-tech shimmer).
+
+3D planes & floating layers (depth without clutter).
+
+Neon "energy pulses" on interactions (e.g., hover, click).
+
+Typography: Ultra-clean sci-fi fonts (e.g., "DIN Next UltraLight", "Space Mono").
+
+Background: Live WebGL particle grid that subtly reacts to cursor movement.
+
+2. Immersive Storytelling
+Holographic Career Timeline: Minimalist 3D ribbon that unfolds key milestones when scrolled.
+
+AI-Powered Avatar:
+
+Photorealistic hologram head (appears on "Meet Me" click).
+
+Voice interaction (via ElevenLabs API): "Tell me about [skill/project]."
+
+Dynamic Skill Visualization:
+
+Laser-beam progress bars (glow brighter as you scroll).
+
+Explodable 3D cube (each face represents a skill category; click to reveal tools).
+
+3. AI & Tech Showcase
+Live AI Chatbot: GPT-4-powered FAQ assistant (floats in corner, answers recruiter questions).
+
+Terminal Simulation: Mini CLI emulator showing real-time "code" of your skills (e.g., $ run PM_AI_STRATEGY --success 95%).
+
+Blockchain Skill Badges: Click to verify certifications (e.g., "PMP®: Verified on Ethereum").
+
+4. Gamified Engagement
+Easter Eggs:
+
+Konami Code → Unlocks a PM puzzle game (e.g., optimize a sprint timeline).
+
+Click hidden "AI Brain" → Reveals your problem-solving process for a project.
+
+Achievement Unlocks:
+
+"Viewed 3 Projects" → AI-generated personalized testimonial.
+
+"Shared Resume" → Unlocks secret AR mode (WebXR).
+
+5. Next-Level Responsiveness
+Zero-lag animations (GPU-accelerated via WebGL/GSAP).
+
+AR/VR-ready (optional 3D toggle for headset users).
+
+Mobile-optimized:
+
+Gyroscope-tilt effects (e.g., tilt phone to "peek" behind 3D elements).
+
+One-handed navigation (thumb-friendly UI).
+
+6. Shock Factor
+Biometric Scroll: Scroll speed alters avatar transparency (fast = "digital decay").
+
+DNA Helix Cursor: Turns into a double helix that emits algorithmic waves on click.
+
+Encrypted Contact: PGP-style messaging with AI-calibrated "Hireability Meter" (predicts fit for the viewer’s company).
+
+Content Structure
+1. Hero Section
+Title: "SYSTEM_LOADING: [Your Name] // PROJECT_ARCHITECT × AI_STRATEGIST" (typewriter effect).
+
+Subtitle: One-line mantra (e.g., "Building tomorrow’s systems, today").
+
+Background: Self-assembling particle grid (forms your initials when idle).
+
+2. Skills Matrix
+3D Skill Cube: Rotatable (drag or arrow keys); faces = PM, AI, Innovation, etc.
+
+Click a Face: Explodes into micro-holograms of tools (e.g., Click "AI" → TensorFlow, GPT-4, LangChain icons).
+
+3. Project Showcase
+Cards: Matte-black, one glowing metric per project (e.g., "↑ 30% Efficiency").
+
+Hover: Unfolds like a holographic briefcase (GitHub stats, live demo link).
+
+Drag & Drop: Drag a project into the "AI Brain" zone to simulate your decision-making.
+
+4. Contact
+AI Chatbot: "Ask me anything" toggle (Gemini powered).
+
+Hireability Meter: AI estimates match % with viewer’s LinkedIn profile.
+
+AR Business Card: Scan a QR code to "place" a 3D contact card in their room.
+
+Tech Stack
+3D: Spline (for lightweight models) + Three.js (advanced effects).
+
+AI: Hugging Face Inference API (chatbot), ElevenLabs (voice).
+
+Animations: Framer Motion (React), GSAP (complex sequences).
+
+AR: WebXR + 8th Wall (if budget allows).
+
+Deliverables
+Figma Wireframe (minimalist layout + interaction storyboard).
+
+React/Next.js Prototype (functional AI/3D elements).
+
+AR Demo (optional but impactful).
