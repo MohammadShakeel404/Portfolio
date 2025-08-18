@@ -13,7 +13,7 @@ export default function ContactSection() {
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const callUrl = `tel:${phoneNumber}`;
   const linkedinUrl = 'https://linkedin.com/in/mohammad-shakeel/';
-  const resumeUrl = '/Resume-MD-Shakeel.pdf';
+  const resumeUrl = `${window.location.origin}/Resume-MD-Shakeel.pdf`;
 
   const copyToClipboard = async (text: string, field: string) => {
     try {
@@ -201,12 +201,24 @@ export default function ContactSection() {
             {/* Resume Download Card */}
             <motion.a
               href={resumeUrl}
-              download
+              download="Mohammad_Shakeel_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl block hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 border border-gray-700/50 hover:border-purple-500/50"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.4 }}
+              onClick={(e) => {
+                // Force download behavior
+                e.preventDefault();
+                const link = document.createElement('a');
+                link.href = resumeUrl;
+                link.setAttribute('download', 'Mohammad_Shakeel_Resume.pdf');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
             >
               <div className="flex items-center space-x-4">
                 <div className="p-3 bg-purple-500/10 rounded-xl flex-shrink-0">
