@@ -30,8 +30,19 @@ export default defineConfig({
   },
   server: {
     fs: {
-      strict: true,
-      deny: ["**/.*"],
-    },
+      strict: false,
+      allow: [
+        // Allow serving files from the project root
+        process.cwd(),
+        // Allow serving files from the public directory
+        path.resolve(process.cwd(), 'public'),
+        // Allow serving files from the attached_assets directory
+        path.resolve(process.cwd(), 'attached_assets')
+      ]
+    }
   },
+  // Set public directory to serve static files
+  publicDir: 'public',
+  // Configure the base URL for static assets
+  base: '/',
 });

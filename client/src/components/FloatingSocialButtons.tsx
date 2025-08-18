@@ -1,37 +1,41 @@
 export default function FloatingSocialButtons() {
   const handleScheduleCall = () => {
-    window.open('https://calendly.com/mohammad-shakeel', '_blank');
+    window.open('https://calendly.com/shakeel-mohammad-work/30min', '_blank');
   };
 
   const handleLinkedIn = () => {
-    window.open('https://linkedin.com/in/mohammad-shakeel', '_blank');
+    window.open('https://linkedin.com/in/mohammad-shakeel/', '_blank');
   };
 
   const handleGitHub = () => {
-    window.open('https://github.com/mohammad-shakeel', '_blank');
+    window.open('https://github.com/MohammadShakeel404', '_blank');
   };
 
   const handleDownloadCV = async () => {
     try {
-      const response = await fetch('/api/download-cv', {
-        method: 'POST',
-      });
+      // Fetch the file as a blob
+      const response = await fetch('/attached_assets/Resume-MD-Shakeel_1755202023443.pdf');
+      if (!response.ok) throw new Error('Failed to fetch resume');
       
-      if (!response.ok) {
-        throw new Error('Failed to generate CV');
-      }
-
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = 'Mohammad_Shakeel_CV.txt';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
+      
+      // Create a temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Resume-MD-Shakeel.pdf';
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      setTimeout(() => {
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      }, 100);
     } catch (error) {
-      console.error('Error downloading CV:', error);
+      console.error('Error downloading resume:', error);
+      // Fallback to direct download if blob method fails
+      window.open('/attached_assets/Resume-MD-Shakeel_1755202023443.pdf', '_blank');
     }
   };
 

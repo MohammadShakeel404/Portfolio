@@ -69,6 +69,7 @@ export async function setupVite(app: Express, server: Server) {
 
 export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
+  const assetsPath = path.resolve(import.meta.dirname, "..", "attached_assets");
 
   if (!fs.existsSync(distPath)) {
     throw new Error(
@@ -76,7 +77,26 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // Serve static files from the dist directory
   app.use(express.static(distPath));
+  
+  // Serve files from the attached_assets directory
+  app.use('/attached_assets', express.static(assetsPath));
+
+  // Serve the resume file directly
+  app.get('/resume.pdf', (_req, res) => {
+    const resumePath = path.join(assetsPath, 'Resume-MD-Shakeel_1755202023443.pdf');
+    if (fs.existsSync(resumePath)) {
+      res.sendFile(resumePath, {
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'attachment; filename=Resume-MD-Shakeel.pdf'
+        }
+      });
+    } else {
+      res.status(404).send('Resume not found');
+    }
+  });
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {

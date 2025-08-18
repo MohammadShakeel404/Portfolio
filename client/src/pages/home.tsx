@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
-import SkillsMatrix from "@/components/SkillsMatrix";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import SkillsMatrix from "@/components/SkillsMatrix";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import TerminalSimulation from "@/components/TerminalSimulation";
 import ContactSection from "@/components/ContactSection";
+import Certifications from "@/components/Certifications";
 import FloatingSocialButtons from "@/components/FloatingSocialButtons";
 import ParticleBackground from "@/components/ParticleBackground";
 import Navigation from "@/components/Navigation";
 import AIChatbot from "@/components/AIChatbot";
-import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
@@ -64,14 +64,16 @@ export default function Home() {
       <main>
         <HeroSection />
         <SkillsMatrix />
-        <ExperienceTimeline />
+        <Certifications />
+        <section id="experience">
+          <ExperienceTimeline />
+        </section>
         <ProjectShowcase />
         <TerminalSimulation />
         <ContactSection />
       </main>
       
       <AIChatbot />
-      <KeyboardShortcuts />
       
       <footer className="py-12 border-t border-gray-800">
         <div className="container mx-auto px-6">
@@ -91,7 +93,7 @@ export default function Home() {
                 <i className="fab fa-linkedin-in text-xl"></i>
               </a>
               <a 
-                href="https://github.com/mohammad-shakeel" 
+                href="https://github.com/MohammadShakeel404" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-electric-green transition-colors"
